@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>반도체 키우기: 본격 방치형 경영 시뮬레이션</title>
+    <meta name="description" content="나만의 반도체 제국을 건설하세요! 본격 도트 감성 반도체 경영 시뮬레이션 게임">
+    
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://twkim5235.github.io/GrowSemiconductor-Tycoon/">
+    <meta property="og:title" content="반도체 키우기">
+    <meta property="og:description" content="본격 도트 감성 반도체 경영 시뮬레이션! 지금 바로 시작하세요.">
+    <meta property="og:image" content="assets/feature_graphic.png">
+
+    <style>
+        @font-face {
+            font-family: 'DungGeunMo';
+            src: url('www/resource/DungGeunMo TTF/DungGeunMo.ttf') format('truetype');
+        }
+
+        :root {
+            --primary: #3498db;
+            --secondary: #f1c40f;
+            --bg-dark: #1a1a1a;
+            --text-light: #ffffff;
+            --text-dim: #aaaaaa;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            color: var(--text-light);
+            font-family: 'DungGeunMo', 'Apple SD Gothic Neo', sans-serif;
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header */
+        header {
+            padding: 20px 0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo-area {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .logo-img {
+            width: 50px;
+            height: 50px;
+            image-rendering: pixelated;
+            border-radius: 8px;
+        }
+
+        .nav-links a {
+            color: var(--text-light);
+            text-decoration: none;
+            margin-left: 20px;
+            font-size: 14px;
+        }
+
+        /* Hero Section */
+        .hero {
+            padding: 80px 0;
+            text-align: center;
+            background: linear-gradient(rgba(26, 26, 26, 0.8), rgba(26, 26, 26, 0.8)), url('assets/feature_graphic.png');
+            background-size: cover;
+            background-position: center;
+            border-bottom: 3px solid var(--primary);
+        }
+
+        .hero h1 {
+            font-size: 48px;
+            margin-bottom: 20px;
+            text-shadow: 4px 4px 0 #000;
+        }
+
+        .hero p {
+            font-size: 20px;
+            color: var(--secondary);
+            margin-bottom: 40px;
+            text-shadow: 2px 2px 0 #000;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 15px 40px;
+            font-size: 24px;
+            color: #000;
+            background: var(--secondary);
+            text-decoration: none;
+            border: 4px solid #fff;
+            box-shadow: 4px 4px 0 var(--primary);
+            transition: transform 0.1s;
+        }
+
+        .btn:active {
+            transform: translate(2px, 2px);
+            box-shadow: 2px 2px 0 var(--primary);
+        }
+
+        /* Features */
+        .features {
+            padding: 60px 0;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+        }
+
+        .feature-card {
+            background: #222;
+            padding: 30px;
+            border: 2px solid #333;
+            text-align: center;
+        }
+
+        .feature-card h3 {
+            color: var(--primary);
+            margin-bottom: 15px;
+        }
+
+        /* Download Section */
+        .download-section {
+            padding: 60px 0;
+            text-align: center;
+            background: #111;
+        }
+
+        .store-badges {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin-top: 30px;
+            flex-wrap: wrap;
+        }
+
+        .store-badge {
+            height: 60px;
+            transition: opacity 0.2s;
+        }
+
+        .store-badge:hover {
+            opacity: 0.8;
+        }
+
+        /* Footer */
+        footer {
+            padding: 40px 0;
+            border-top: 1px solid #333;
+            font-size: 14px;
+            text-align: center;
+            color: var(--text-dim);
+        }
+
+        .footer-links {
+            margin-top: 20px;
+        }
+
+        .footer-links a {
+            color: var(--text-dim);
+            text-decoration: none;
+            margin: 0 10px;
+        }
+
+        .footer-links a:hover {
+            color: #fff;
+        }
+
+        @media (max-width: 600px) {
+            .hero h1 { font-size: 32px; }
+            .hero p { font-size: 16px; }
+            header { flex-direction: column; gap: 20px; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <header>
+        <div class="logo-area">
+            <img src="icons/icon-128.webp" alt="Logo" class="logo-img">
+            <h2>반도체 키우기</h2>
+        </div>
+        <nav class="nav-links">
+            <a href="www/privacy.html">개인정보처리방침</a>
+            <a href="www/terms.html">이용약관</a>
+        </nav>
+    </header>
+</div>
+
+<section class="hero">
+    <div class="container">
+        <h1>나만의 반도체 제국을 건설하세요</h1>
+        <p>전 세계 1위 반도체 기업을 향한 위대한 여정</p>
+    </div>
+</section>
+
+<section class="container">
+    <div class="features">
+        <div class="feature-card">
+            <h3>🏭 리얼한 공정 관리</h3>
+            <p>웨이퍼 생산부터 조립, 검수까지! 실제 반도체 공정을 모티브로 한 깊이 있는 시뮬레이션</p>
+        </div>
+        <div class="feature-card">
+            <h3>🕹️ 도트 감성 그래픽</h3>
+            <p>정성스럽게 찍은 픽셀 아트로 즐기는 눈이 즐거운 경영의 재미</p>
+        </div>
+        <div class="feature-card">
+            <h3>🏆 전 세계 랭킹 시스템</h3>
+            <p>다른 유저들과 생산력을 겨루고 최고의 기업가 타이틀을 쟁취하세요</p>
+        </div>
+    </div>
+</section>
+
+<section class="download-section">
+    <div class="container">
+        <h2>지금 다운로드 하세요</h2>
+        <div class="store-badges">
+            <!-- 구글 플레이 링크 (실제 주소로 교체 필요) -->
+            <a href="https://play.google.com/store/apps/details?id=com.twkim.growsemiconductor" target="_blank">
+                <img src="https://play.google.com/intl/en_us/badges/static/images/badges/en_badge_web_generic.png" alt="Get it on Google Play" class="store-badge">
+            </a>
+            <!-- 앱스토어 링크 (실제 주소로 교체 필요) -->
+            <a href="https://apps.apple.com/kr/app/%EB%B0%98%EB%8F%84%EC%B2%B4-%ED%82%A4%EC%9A%B0%EA%B8%B0/id6742055106" target="_blank">
+                <img src="https://developer.apple.com/app-store/marketing/guidelines/images/badge-download-on-the-app-store.svg" alt="Download on the App Store" class="store-badge">
+            </a>
+        </div>
+    </div>
+</section>
+
+<footer>
+    <div class="container">
+        <p>&copy; 2026 TwKim. All rights reserved.</p>
+        <div class="footer-links">
+            <a href="www/privacy.html">개인정보처리방침 (Privacy Policy)</a> |
+            <a href="www/terms.html">이용약관 (Terms of Service)</a> |
+            <a href="www/refund.html">환불규정 (Refund Policy)</a>
+        </div>
+    </div>
+</footer>
+
+</body>
+</html>
